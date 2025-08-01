@@ -11,9 +11,11 @@ while True:
             for c in range(cantidad_notas):
                 nota = float(input("Ingresa las notas del estudiante (Una por una): "))
                 notas.append(nota)
-               print("La nota ha sido agregadda correctamente")
+                print("La nota ha sido agregadda correctamente")
 
         promedio = sum(notas) / len(notas)
         print(promedio)
+        print(f"El estudiante {name} tiene el promedio de {promedio}")
+        break
     except Exception as e:
-        print("Error detectaddo, intente dde nuevo")
+        print("Error detectaddo, intente de nuevo")
