@@ -9,13 +9,23 @@ while True:
             estudiantes.append(name)
             cantidad_notas = int(input("Ingrese la cantidad de notas del estudiante: "))
             for c in range(cantidad_notas):
-                nota = float(input("Ingresa las notas del estudiante (Una por una): "))
+                nota = int(input("Ingresa las notas del estudiante (Una por una): "))
                 notas.append(nota)
-                print("La nota ha sido agregadda correctamente")
+                print("La nota ha sido agregada correctamente")
 
-        promedio = sum(notas) / len(notas)
-        print(promedio)
-        print(f"El estudiante {name} tiene el promedio de {promedio}")
+            for i in notas:
+                promedio = sum(notas) / len(notas)
+                for n in estudiantes:
+                    print(f"El estudiante {n} tiene el promedio de {promedio}")
         break
+    except ZeroDivisionError:
+        print("No se puede dividir dentro de 0, intente de nuevo.")
+
+    except ValueError:
+        print("Ha ingresado un dato incorrectamente, intentate de nuevo.")
+
+    except TypeError:
+        print("Operación inválida, intente de nuevo.")
+
     except Exception as e:
-        print("Error detectaddo, intente de nuevo")
+        print("Error detectado, intente de nuevo")
